@@ -1,0 +1,18 @@
+# Use 'docker compose up -d' to start sercices containers (-d "detached" is to run in background)
+# Or run directly from terminal using : docker run -d -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=taskdb --name mysqldb -p 3307:3306 mysql:8.0
+# Make sure to run 'docker-compose down -v' to delete/remove old local instances from previous projects
+services:
+  db:
+    image: mysql:latest
+    container_name: mysql_database
+    environment:
+      MYSQL_ROOT_USERNAME: ${MYSQL_USERNAME}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DB_NAME}
+    ports:
+      - 3306:3306
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
